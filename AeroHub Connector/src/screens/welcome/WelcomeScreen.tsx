@@ -26,9 +26,9 @@ import "./welcome.css";
 //    e o app mostra o código que a pessoa confere lá antes de carregar em "Allow" (src/lib/radarAccount.ts).
 // 3. Resultado: o ícone acaba o ciclo, sobe para o canto e aparece:
 //    - sucesso;
-//    - sem acesso: a conta entrou, mas não tem a licença do AeroHub Connector;
+//    - sem acesso: a conta entrou, mas não pode usar o AeroHub Connector;
 //    - erro: não foi possível entrar (ligação, servidor, pedido expirado…).
-// Com sessão já iniciada (ex.: voltou depois de comprar), "Sign in" só volta a ver a licença.
+// Com sessão já iniciada, "Sign in" só volta a ler a conta.
 
 type SignInResult = "success" | "denied" | "error";
 type SignInState = "idle" | "processing" | SignInResult;
@@ -93,13 +93,13 @@ export default function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
     signInAbort.current = controller;
     let result: SignInResult;
     try {
-      // Já com sessão: só volta a ver a licença. Sem sessão: abre o site do Radar e espera o "Allow".
+      // Já com sessão: só volta a ler a conta. Sem sessão: abre o site do Radar e espera o "Allow".
       let current = await refresh();
       if (!current) {
         await signInWithRadar({ signal: controller.signal, onCode: setCode, onLink: setConnectUrl });
         current = await refresh();
       }
-      // Com ou sem licença, a conta entra (sem licença: sem Discord)
+      // A conta entra sempre (o Connector é grátis; sem o Infinite Flight ligado: sem Discord)
       result = !current ? "error" : "success";
     } catch (error) {
       if (error instanceof SignInCancelled) {
@@ -120,7 +120,7 @@ export default function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
     signInAbort.current?.abort();
   }
 
-  // Sem licença: "Back" sai da conta (para poder entrar com outra)
+  // Sem acesso: "Back" sai da conta (para poder entrar com outra)
   async function leaveDenied() {
     await signOut().catch(() => {});
     backToStart();

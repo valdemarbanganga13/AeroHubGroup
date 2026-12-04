@@ -150,11 +150,11 @@ function CurrentFlight({ flight, onPictureInPicture }: { flight: LiveFlight; onP
           </button>
         </div>
         <DiscordPresenceCard flight={flight} now={now} />
-        {/* Sem licença: o cartão mostra como ficaria, mas nada vai para o Discord */}
-        {!account?.hasLicense && (
-          <p className="discord-preview__license">
-            {t.app.license.homeHint}{" "}
-            <ExternalLink href={LINKS.buyLicense}>{t.app.license.get}</ExternalLink>
+        {/* Sem o Infinite Flight ligado: o cartão mostra como ficaria, mas nada vai para o Discord */}
+        {!account?.hasDiscordAccess && (
+          <p className="discord-preview__hint">
+            {t.app.discordAccess.homeHint}{" "}
+            <ExternalLink href={LINKS.linkInfiniteFlight}>{t.app.discordAccess.button}</ExternalLink>
           </p>
         )}
       </section>

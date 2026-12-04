@@ -8,7 +8,6 @@ import { useAccount } from "../../lib/account";
 
 // Perfil: só para ver a conta (editar nome, foto… faz-se no site da AeroHub Radar).
 // - Cartão da conta: avatar, nome e e-mail
-// - Licença do AeroHub Connector: ativa e desde quando
 // - Contas ligadas: Infinite Flight — ligada (o @) ou "Adicionar" (abre o site)
 //   (o Discord não precisa: o status vai pelo app do Discord aberto no computador)
 // - Gerir conta no site e terminar sessão (com confirmação → volta às Boas-vindas)
@@ -19,16 +18,12 @@ type AccountPageProps = {
 };
 
 export default function AccountPage({ onSignOut }: AccountPageProps) {
-  const { t, language } = useI18n();
+  const { t } = useI18n();
   const [confirmingSignOut, setConfirmingSignOut] = useState(false);
   const { account } = useAccount();
   const a = t.app.account;
 
   if (!account) return null;
-
-  const licenseSince = account.licenseSince
-    ? new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(new Date(account.licenseSince))
-    : null;
 
   return (
     <div className="page account">
@@ -47,33 +42,6 @@ export default function AccountPage({ onSignOut }: AccountPageProps) {
           <p className="account-profile__meta">
             {account.email} · {a.radarAccount}
           </p>
-        </div>
-      </section>
-
-      {/* Licença do AeroHub Connector */}
-      <section className="settings-section">
-        <h2 className="settings-section__title">{a.license}</h2>
-        <div className="settings-card">
-          <div className="settings-row">
-            <div className="settings-row__text">
-              <p className="settings-row__title">{a.licenseTitle}</p>
-              {account.hasLicense ? (
-                licenseSince && <p className="settings-row__description">{a.since(licenseSince)}</p>
-              ) : (
-                <p className="settings-row__description">{t.app.license.freeDescription}</p>
-              )}
-            </div>
-            {account.hasLicense ? (
-              <span className="status-badge is-ok">
-                <span className="status-badge__dot" aria-hidden="true" />
-                {a.active}
-              </span>
-            ) : (
-              <ExternalLink className="btn btn-primary account-add" href={LINKS.buyLicense}>
-                {t.app.license.get}
-              </ExternalLink>
-            )}
-          </div>
         </div>
       </section>
 

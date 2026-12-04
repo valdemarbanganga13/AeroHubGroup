@@ -61,8 +61,8 @@ function Screens({ firstRun }: { firstRun: boolean }) {
     setScreen("app");
   }
 
-  // Entra no Início com a sessão iniciada, com ou sem licença: sem licença usa o Feeder, o Armazenamento e a mini
-  // janela; tudo o que é Discord precisa da licença (ver hasLicense nas páginas e no AppShell)
+  // Entra no Início com a sessão iniciada. O AeroHub Connector é grátis; o que é Discord só precisa do Infinite Flight
+  // ligado à conta (ver hasDiscordAccess nas páginas e no AppShell)
   async function enterIfAllowed(logoFrom: "corner" | "sidebar") {
     const current = await refresh().catch(() => null);
     if (current) enterApp(logoFrom);

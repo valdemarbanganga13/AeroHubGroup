@@ -2,7 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { supabase, supabaseConfigured } from "./supabase";
 
-// Conta AeroHub Radar no app: entrar ("Sign in with AeroHub Radar"), licença e atividade.
+// Conta AeroHub Radar no app: entrar ("Sign in with AeroHub Radar"), acesso ao Discord e atividade.
 //
 // Como se entra (sem escrever a password no app):
 // 1. O app cria um pedido no Supabase com uma chave secreta (só guarda o "hash" dela lá) e recebe um código curto.
@@ -24,10 +24,9 @@ export type RadarAccount = {
   avatarUrl: string | null;
   ifcUsername: string | null;
   ifcVerified: boolean;
-  // Tem o AeroHub Connector (licença válida e conta não banida)
-  hasLicense: boolean;
-  // Desde quando tem a licença (data ISO), se tiver
-  licenseSince: string | null;
+  // Pode mostrar o voo no Discord: o AeroHub Connector é grátis, só é preciso o Infinite Flight ligado e a conta não
+  // estar banida (quem decide é o servidor: has_access("connector"))
+  hasDiscordAccess: boolean;
 };
 
 // A pessoa carregou em "Cancel" (no app ou no site)
@@ -89,21 +88,20 @@ export async function loadAccount(): Promise<RadarAccount | null> {
   if (!session) return null;
 
   const user = session.user;
-  const [profileResult, accessResult, licenseResult] = await Promise.all([
+  const [profileResult, accessResult] = await Promise.all([
     supabase
       .from("profiles")
       .select("display_name, avatar_url, ifc_username, ifc_verified_at")
       .eq("id", user.id)
       .maybeSingle(),
     supabase.rpc("has_access", { p_product: "connector" }),
-    supabase.from("entitlements").select("starts_at").eq("user_id", user.id).eq("product_id", "connector").maybeSingle(),
   ]);
   if (profileResult.error) throw profileResult.error;
   if (accessResult.error) throw accessResult.error;
 
   const profile = profileResult.data;
   const displayName = profile?.display_name || user.email?.split("@")[0] || "Pilot";
-  const hasLicense = accessResult.data === true;
+  const hasDiscordAccess = accessResult.data === true;
 
   return {
     id: user.id,
@@ -113,8 +111,7 @@ export async function loadAccount(): Promise<RadarAccount | null> {
     avatarUrl: profile?.avatar_url ?? null,
     ifcUsername: profile?.ifc_username ?? null,
     ifcVerified: Boolean(profile?.ifc_verified_at),
-    hasLicense,
-    licenseSince: hasLicense ? (licenseResult.data?.starts_at ?? null) : null,
+    hasDiscordAccess,
   };
 }
 

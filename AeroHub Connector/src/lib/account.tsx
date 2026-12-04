@@ -4,14 +4,14 @@ import { supabase } from "./supabase";
 
 // A conta com sessão iniciada, partilhada por todos os ecrãs do app (Início, Perfil, barra lateral…).
 // Enquanto o app está aberto: marca atividade, diz ao site que este computador está ligado
-// e volta a ver a licença de 30 em 30 minutos. Desligado no site (Connections) → sai da conta.
-// Se o perfil ou a licença mudarem (nome, foto, reembolso…), o app atualiza na hora (Supabase Realtime).
+// e volta a ler a conta de 30 em 30 minutos. Desligado no site (Connections) → sai da conta.
+// Se o perfil mudar (nome, foto, Infinite Flight ligado…), o app atualiza na hora (Supabase Realtime).
 
 const CHECK_EVERY_MS = 30 * 60 * 1000;
 
 type AccountContextValue = {
   account: RadarAccount | null;
-  // Volta a ler a conta e a licença do servidor
+  // Volta a ler a conta do servidor
   refresh: () => Promise<RadarAccount | null>;
   signOut: () => Promise<void>;
 };
@@ -65,8 +65,7 @@ export function AccountProvider({ children, initialAccount = null }: { children:
     return () => data.subscription.unsubscribe();
   }, []);
 
-  // Perfil alterado no site (ex.: foto nova) ou licença alterada (compra, reembolso, banimento):
-  // volta a ler a conta logo. Sem licença, o App.tsx leva a pessoa de volta às Boas-vindas.
+  // Perfil alterado no site (ex.: foto nova, Infinite Flight ligado, banimento): volta a ler a conta logo.
   const accountId = account?.id;
   useEffect(() => {
     if (!accountId || accountId === "demo") return;

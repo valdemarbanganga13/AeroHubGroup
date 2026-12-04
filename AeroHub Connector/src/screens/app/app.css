@@ -1385,12 +1385,12 @@ a.social-links__item:hover {
   color: #8fd14f;
 }
 
-/* ---------- Sem licença: avisos "Precisa de licença" (opções do Discord) ---------- */
-.license-notice {
+/* ---------- Sem o Infinite Flight ligado: avisos "Liga o Infinite Flight" (opções do Discord) ---------- */
+.discord-access-notice {
   gap: 12px;
 }
 
-.license-notice__button {
+.discord-access-notice__button {
   flex-shrink: 0;
   height: 30px;
   padding: 0 14px;
@@ -1399,14 +1399,14 @@ a.social-links__item:hover {
   text-decoration: none;
 }
 
-.discord-preview__license {
+.discord-preview__hint {
   margin-top: 8px;
   font-size: 12px;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.55);
 }
 
-.discord-preview__license a {
+.discord-preview__hint a {
   color: #8fd14f;
   font-weight: 600;
 }

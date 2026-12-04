@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from "./supabase";
 // Estado do voo REAL, vindo do servidor do AeroHub Radar (tabela flight_status no Supabase).
 //
 // O servidor de status (lê o Infinite Flight 24/7) escreve uma linha por piloto; o app só lê a sua
-// (só com licença válida, regra do servidor) e recebe as mudanças na hora (Supabase Realtime).
+// (só com o Infinite Flight ligado, regra do servidor) e recebe as mudanças na hora (Supabase Realtime).
 // Assim, quando o servidor começar a funcionar, os voos aparecem sem ser preciso atualizar o app.
 //
 // Sem linha, sem servidor ou com dados velhos (servidor parado): "No status available".

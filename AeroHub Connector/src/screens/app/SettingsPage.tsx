@@ -4,7 +4,7 @@ import Checkbox from "../../components/Checkbox";
 import LanguageSelect from "../../components/LanguageSelect";
 import Select from "../../components/Select";
 import Toggle from "../../components/Toggle";
-import LicenseNotice from "../../components/LicenseNotice";
+import DiscordAccessNotice from "../../components/DiscordAccessNotice";
 import { useAccount } from "../../lib/account";
 import { useI18n } from "../../i18n/I18nProvider";
 import { openDiscord } from "../../lib/discord";
@@ -116,9 +116,9 @@ export default function SettingsPage({ onCheckUpdates }: SettingsPageProps) {
         <section className="settings-section">
           <h2 className="settings-section__title">{s.autopilot}</h2>
           <div className="settings-card">
-            {/* O piloto automático abre o Discord: só com licença */}
-            {!account?.hasLicense && <LicenseNotice />}
-            <label className={`settings-row settings-row--toggle ${account?.hasLicense ? "" : "is-disabled"}`} inert={!account?.hasLicense}>
+            {/* O piloto automático abre o Discord: só com o Infinite Flight ligado */}
+            {!account?.hasDiscordAccess && <DiscordAccessNotice />}
+            <label className={`settings-row settings-row--toggle ${account?.hasDiscordAccess ? "" : "is-disabled"}`} inert={!account?.hasDiscordAccess}>
               <div className="settings-row__text">
                 <p className="settings-row__title">{s.discordAutopilot}</p>
                 <p className="settings-row__description">{s.discordAutopilotDescription}</p>
@@ -129,7 +129,7 @@ export default function SettingsPage({ onCheckUpdates }: SettingsPageProps) {
               />
             </label>
 
-            <div className={`settings-row ${account?.hasLicense ? "" : "is-disabled"}`} inert={!account?.hasLicense}>
+            <div className={`settings-row ${account?.hasDiscordAccess ? "" : "is-disabled"}`} inert={!account?.hasDiscordAccess}>
               <div className="settings-row__text">
                 <p className="settings-row__title">{s.test}</p>
                 <p className="settings-row__description">{s.testDescription}</p>

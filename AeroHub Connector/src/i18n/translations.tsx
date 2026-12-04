@@ -213,14 +213,10 @@ export type Translations = {
       steps: string[];
     };
     legal: { terms: string; privacy: string };
-    license: { needed: string; discordOnly: string; get: string; freeDescription: string; homeHint: string };
+    discordAccess: { title: string; text: string; button: string; homeHint: string };
     account: {
       subtitle: string;
       radarAccount: string;
-      license: string;
-      licenseTitle: string;
-      active: string;
-      since: (date: string) => string;
       linkedAccounts: string;
       linked: string;
       notLinked: string;
@@ -369,7 +365,7 @@ const en: Translations = {
     errorMessage: "We couldn't sign you in to AeroHub Radar. Check your connection and try again.",
     tryAgain: "Try again",
     deniedTitle: "Access not available",
-    deniedMessage: "Your AeroHub Radar account isn't eligible to use AeroHub Connector. Get it on our website, then try again.",
+    deniedMessage: "Your AeroHub Radar account can't use AeroHub Connector right now. If you think this is a mistake, contact support.",
     getConnector: "Get AeroHub Connector",
   },
   update: {
@@ -529,20 +525,15 @@ const en: Translations = {
       ],
     },
     legal: { terms: "Terms of Service", privacy: "Privacy Policy" },
-    license: {
-      needed: "Needs a licence",
-      discordOnly: "Showing your flight on Discord needs an AeroHub Connector licence. The Feeder, Storage and the mini window are free.",
-      get: "Get licence",
-      freeDescription: "Not active. The Feeder, Storage and the mini window are free; a licence adds your flight on Discord.",
-      homeHint: "This is a preview. To show it on your Discord profile, you need a licence.",
+    discordAccess: {
+      title: "Connect Infinite Flight",
+      text: "AeroHub Connector is free. To show your flight on Discord, connect your Infinite Flight account.",
+      button: "Connect",
+      homeHint: "This is a preview. Connect your Infinite Flight account to show it on your Discord profile.",
     },
     account: {
       subtitle: "Your AeroHub Radar account.",
       radarAccount: "AeroHub Radar account",
-      license: "AeroHub Connector",
-      licenseTitle: "License",
-      active: "Active",
-      since: (date) => `Since ${date}`,
       linkedAccounts: "Linked accounts",
       linked: "Linked",
       notLinked: "Not linked",
@@ -694,7 +685,7 @@ const pt: Translations = {
     errorMessage: "Não conseguimos iniciar sessão na AeroHub Radar. Verifique a ligação e tente novamente.",
     tryAgain: "Tentar novamente",
     deniedTitle: "Acesso não disponível",
-    deniedMessage: "A sua conta AeroHub Radar não tem acesso ao AeroHub Connector. Obtenha-o no nosso site e tente novamente.",
+    deniedMessage: "A sua conta AeroHub Radar não pode usar o AeroHub Connector neste momento. Se acha que é um erro, contacte o suporte.",
     getConnector: "Obter o AeroHub Connector",
   },
   update: {
@@ -854,20 +845,15 @@ const pt: Translations = {
       ],
     },
     legal: { terms: "Termos de Serviço", privacy: "Política de Privacidade" },
-    license: {
-      needed: "Precisa de licença",
-      discordOnly: "Mostrar o teu voo no Discord precisa de uma licença do AeroHub Connector. O Feeder, o Armazenamento e a mini janela são grátis.",
-      get: "Obter licença",
-      freeDescription: "Não ativa. O Feeder, o Armazenamento e a mini janela são grátis; a licença junta o teu voo no Discord.",
-      homeHint: "Isto é uma pré-visualização. Para aparecer no teu perfil do Discord, precisas de uma licença.",
+    discordAccess: {
+      title: "Liga o Infinite Flight",
+      text: "O AeroHub Connector é grátis. Para mostrar o teu voo no Discord, liga a tua conta do Infinite Flight.",
+      button: "Ligar",
+      homeHint: "Isto é uma pré-visualização. Liga a tua conta do Infinite Flight para aparecer no teu perfil do Discord.",
     },
     account: {
       subtitle: "A sua conta AeroHub Radar.",
       radarAccount: "Conta AeroHub Radar",
-      license: "AeroHub Connector",
-      licenseTitle: "Licença",
-      active: "Ativa",
-      since: (date) => `Desde ${date}`,
       linkedAccounts: "Contas ligadas",
       linked: "Ligada",
       notLinked: "Não ligada",
@@ -1019,7 +1005,7 @@ const es: Translations = {
     errorMessage: "No pudimos iniciar sesión en AeroHub Radar. Revisa tu conexión e inténtalo de nuevo.",
     tryAgain: "Reintentar",
     deniedTitle: "Acceso no disponible",
-    deniedMessage: "Tu cuenta de AeroHub Radar no tiene acceso a AeroHub Connector. Consíguelo en nuestro sitio web y vuelve a intentarlo.",
+    deniedMessage: "Tu cuenta de AeroHub Radar no puede usar AeroHub Connector en este momento. Si crees que es un error, contacta con soporte.",
     getConnector: "Conseguir AeroHub Connector",
   },
   update: {
@@ -1179,20 +1165,15 @@ const es: Translations = {
       ],
     },
     legal: { terms: "Términos de servicio", privacy: "Política de privacidad" },
-    license: {
-      needed: "Necesita licencia",
-      discordOnly: "Mostrar tu vuelo en Discord necesita una licencia de AeroHub Connector. El Feeder, el Almacenamiento y la mini ventana son gratis.",
-      get: "Obtener licencia",
-      freeDescription: "No activa. El Feeder, el Almacenamiento y la mini ventana son gratis; la licencia añade tu vuelo en Discord.",
-      homeHint: "Esto es una vista previa. Para mostrarlo en tu perfil de Discord, necesitas una licencia.",
+    discordAccess: {
+      title: "Conecta Infinite Flight",
+      text: "AeroHub Connector es gratis. Para mostrar tu vuelo en Discord, conecta tu cuenta de Infinite Flight.",
+      button: "Conectar",
+      homeHint: "Esto es una vista previa. Conecta tu cuenta de Infinite Flight para mostrarlo en tu perfil de Discord.",
     },
     account: {
       subtitle: "Tu cuenta de AeroHub Radar.",
       radarAccount: "Cuenta de AeroHub Radar",
-      license: "AeroHub Connector",
-      licenseTitle: "Licencia",
-      active: "Activa",
-      since: (date) => `Desde el ${date}`,
       linkedAccounts: "Cuentas vinculadas",
       linked: "Vinculada",
       notLinked: "Sin vincular",
@@ -1345,7 +1326,7 @@ const fr: Translations = {
     errorMessage: "Impossible de vous connecter à AeroHub Radar. Vérifiez votre connexion et réessayez.",
     tryAgain: "Réessayer",
     deniedTitle: "Accès non disponible",
-    deniedMessage: "Votre compte AeroHub Radar n'a pas accès à AeroHub Connector. Obtenez-le sur notre site, puis réessayez.",
+    deniedMessage: "Votre compte AeroHub Radar ne peut pas utiliser AeroHub Connector pour le moment. Si vous pensez que c'est une erreur, contactez le support.",
     getConnector: "Obtenir AeroHub Connector",
   },
   update: {
@@ -1505,20 +1486,15 @@ const fr: Translations = {
       ],
     },
     legal: { terms: "Conditions d'utilisation", privacy: "Politique de confidentialité" },
-    license: {
-      needed: "Licence requise",
-      discordOnly: "Afficher votre vol sur Discord nécessite une licence AeroHub Connector. Le Feeder, le Stockage et la mini fenêtre sont gratuits.",
-      get: "Obtenir une licence",
-      freeDescription: "Non active. Le Feeder, le Stockage et la mini fenêtre sont gratuits ; la licence ajoute votre vol sur Discord.",
-      homeHint: "Ceci est un aperçu. Pour l'afficher sur votre profil Discord, il vous faut une licence.",
+    discordAccess: {
+      title: "Connectez Infinite Flight",
+      text: "AeroHub Connector est gratuit. Pour afficher votre vol sur Discord, connectez votre compte Infinite Flight.",
+      button: "Connecter",
+      homeHint: "Ceci est un aperçu. Connectez votre compte Infinite Flight pour l'afficher sur votre profil Discord.",
     },
     account: {
       subtitle: "Votre compte AeroHub Radar.",
       radarAccount: "Compte AeroHub Radar",
-      license: "AeroHub Connector",
-      licenseTitle: "Licence",
-      active: "Active",
-      since: (date) => `Depuis le ${date}`,
       linkedAccounts: "Comptes liés",
       linked: "Lié",
       notLinked: "Non lié",
