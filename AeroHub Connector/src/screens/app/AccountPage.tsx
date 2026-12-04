@@ -1,7 +1,6 @@
 import { useState } from "react";
 import AvatarContent from "../../components/AvatarContent";
 import ExternalLink from "../../components/ExternalLink";
-import { InfiniteFlightIcon } from "../../components/SocialLinks";
 import { LINKS } from "../../config/links";
 import { useI18n } from "../../i18n/I18nProvider";
 import { useAccount } from "../../lib/account";
@@ -51,9 +50,6 @@ export default function AccountPage({ onSignOut }: AccountPageProps) {
         <div className="settings-card">
           <div className="settings-row">
             <div className="linked-account">
-              <span className="linked-account__icon">
-                <InfiniteFlightIcon />
-              </span>
               <div className="settings-row__text">
                 <p className="settings-row__title">Infinite Flight</p>
                 <p className="settings-row__description">

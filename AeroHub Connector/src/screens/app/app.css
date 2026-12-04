@@ -944,12 +944,6 @@ a.product-card:hover {
   height: 16px;
 }
 
-/* Logos mais largos (ex.: Infinite Flight) */
-.social-links__item svg.social-links__wide {
-  width: auto;
-  height: 13px;
-}
-
 a.social-links__item:hover {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
@@ -1047,28 +1041,12 @@ a.social-links__item:hover {
   background: currentColor;
 }
 
-/* Conta ligada: ícone + nome */
+/* Conta ligada: nome (sem logo do Infinite Flight: proibido por eles) */
 .linked-account {
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
-}
-
-.linked-account__icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #ffffff;
-}
-
-.linked-account__icon svg {
-  width: 22px;
-  height: auto;
 }
 
 .account-add {

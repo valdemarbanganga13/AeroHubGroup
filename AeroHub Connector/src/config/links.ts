@@ -30,7 +30,5 @@ export const LINKS = {
     instagram: "https://www.instagram.com/aerohubradar",
     discord: "https://discord.gg/BdUKbNSxz",
     github: "https://github.com/valdemarbanganga13/AeroHubGroup",
-    // Site oficial do Infinite Flight (trocar se quiserem outro endereço)
-    infiniteFlight: "https://infiniteflight.com",
   },
 };
