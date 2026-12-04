@@ -1,6 +1,6 @@
 # AeroHub Connector — source code
 
-AeroHub Connector is a desktop app for Windows and Mac that shows your Infinite Flight flight on your Discord profile, and can send your flight to AeroHub Radar with the Feeder.
+AeroHub Connector is a free desktop app for Windows and Mac that shows your Infinite Flight flight on your Discord profile, and can send your flight to AeroHub Radar with the Feeder. There is nothing to buy: no licence and no subscription.
 
 We publish the source code here for one reason: **so you can check what the app does on your computer.** It is not open source. You may read it and build it to compare it with the official app, and nothing else. See the [licence](LICENSE).
 
@@ -10,9 +10,9 @@ We publish the source code here for one reason: **so you can check what the app 
 
 ## What the app does
 
-- **Signs you in** with your AeroHub Radar account and checks whether you have an AeroHub Connector licence. The Feeder, Storage and the mini window are free; the Discord features need a licence.
-- **Shows your flight on Discord** (Rich Presence, with a licence): route, aircraft, server, callsign and flight time. Discord only receives this through the Discord app on your own computer.
-- **Reads your flight status** from AeroHub Radar (with a licence), so the app and Discord show your real flight.
+- **Signs you in** with your AeroHub Radar account and asks AeroHub Radar whether your account can use the Discord features. Everything is free: the Discord features only need your Infinite Flight account linked to your AeroHub Radar account.
+- **Shows your flight on Discord** (Rich Presence, with your Infinite Flight account linked): route, aircraft, server, callsign and flight time. Discord only receives this through the Discord app on your own computer.
+- **Reads your flight status** from AeroHub Radar (with your Infinite Flight account linked), so the app and Discord show your real flight.
 - **Feeder (optional, off until you turn it on):** connects to Infinite Flight on your local network with the official Infinite Flight Connect API, reads your aircraft's position and flight plan, and, only during a flight on a Live server, sends it to the AeroHub Radar server so your flight appears on the map.
 - **Stores Feeder flights on your computer for a short time**, so you can see them in the app. Each flight file is deleted automatically 1 hour after the flight ends, or when you delete it.
 - **Checks for updates** and installs them only if they are signed by AeroHub Group.
@@ -34,7 +34,7 @@ We publish the source code here for one reason: **so you can check what the app 
 |---|---|---|
 | Your Infinite Flight device on your local network (UDP 15000 to find it, TCP 10112 to read) | Feeder: read your aircraft | Only with the Feeder on |
 | `aerohubradar.com` (encrypted WebSocket, `wss://`) | Feeder: send your flight to the map | Only during a flight on a Live server |
-| AeroHub Radar account service (Supabase, HTTPS) | Sign in, licence, flight status, device name in your account | While you are signed in |
+| AeroHub Radar account service (Supabase, HTTPS) | Sign in, access check, flight status, device name in your account | While you are signed in |
 | Discord app on your computer (local connection) | Show your flight on your profile | While you fly, if Discord is open |
 | `connector.aerohubradar.com` and GitHub releases (HTTPS) | Updates and airline logos for Discord | When checking for updates, and on Discord |
 
@@ -46,7 +46,7 @@ The full list of every value read and sent is in [DATA.md](DATA.md).
    - `src-tauri/src/feeder.rs` — reads Infinite Flight (Connect API)
    - `src-tauri/src/feeder_uplink.rs` — sends the Feeder flight to AeroHub Radar
    - `src-tauri/src/discord.rs` and `src/lib/useDiscordPresence.ts` — Discord
-   - `src/lib/flightStatus.ts`, `src/lib/radarAccount.ts` — account, licence and flight status
+   - `src/lib/flightStatus.ts`, `src/lib/radarAccount.ts` — account, access check and flight status
    - `src-tauri/src/flight_log.rs` — Feeder flights stored on your computer
 2. **Watch the network.** With a tool such as Wireshark, you can see that the app only connects to the places in the table above.
 3. **Compare the download.** Check the SHA-256 of the file you downloaded against the list below.

@@ -72,7 +72,7 @@ The app uses the AeroHub Radar account service (Supabase) over HTTPS. Files: `sr
 |---|---|
 | Sign in (through the AeroHub Radar website) | Use your AeroHub Radar account in the app |
 | Read your own profile | Your name, picture and linked Infinite Flight account |
-| Read your own licence | Check you have AeroHub Connector |
+| Ask whether your account can use the Discord features | Check your Infinite Flight account is linked (AeroHub Connector is free) |
 | Read your own flight status | Show your real flight in the app and on Discord |
 | `touch_activity` | Mark your account as active, so it is not removed for inactivity |
 | `connector_device_ping` with your computer's name | Show "AeroHub Connector on <your computer>" in your account, so you can see and disconnect your devices |
