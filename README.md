@@ -18,6 +18,6 @@ Unless a folder has its own `LICENSE` file, everything here is **all rights rese
 
 - AeroHub Radar: https://aerohubradar.com
 - AeroHub Photos: https://photos.aerohubradar.com
-- AeroHub Connector: https://connector.aerohubradar.com
+- AeroHub Connector: https://aerohubradar.com/virtual-ads-b
 - Support: https://support.aerohubradar.com
 - Contact: https://aerohubradar.com/contact
